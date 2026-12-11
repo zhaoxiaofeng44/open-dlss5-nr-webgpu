@@ -283,8 +283,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--src", default="models/open-dlss5-nr/dlss5nr.safetensors")
     ap.add_argument("--out", default="models/nr-hf")
-    ap.add_argument("--rows", default=None, choices=list(odlss.ROW_PERMS) + [f"bitperm{i}" for i in range(120)],
-                    help="row convention by name; default is --kperm (54, the best measured)")
+    ap.add_argument("--rows", default=None,
+                    help="row convention: natural, raw, packed or bitperm0..119; default is --kperm (54)")
     ap.add_argument("--bias", default="natural", choices=["natural", "physical", "rawq", "raw"])
     ap.add_argument("--kperm", type=int, default=54,
                     help="within-32 row bit permutation index (0..119); 54 is the best measured (default)")
@@ -301,6 +301,8 @@ def main():
         odlss.ROW_PERMS.setdefault(f"bitperm{i}", odlss.permuted_rows(i))
     if opts.rows is None:
         opts.rows = f"bitperm{opts.kperm}"
+    if opts.rows not in odlss.ROW_PERMS:
+        ap.error(f"unknown row convention {opts.rows!r}")
     if opts.nperm >= 0:
         odlss.COL_PERMS[f"bitperm{opts.nperm}"] = odlss.permuted_columns(opts.nperm)
         opts.columns = f"bitperm{opts.nperm}"
