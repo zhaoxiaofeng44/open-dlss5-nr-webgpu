@@ -51,6 +51,8 @@ models/nr-hf/                              转换后的模型目录（manifest.j
 repo/                                      bruno-OpenDLSS5 检出（含本机 macOS 适配）
   ports/browser-webgpu/                    WebGPU 后端：跑模型的运行时
   ports/browser-webgpu/web/imgtest.html    本仓库新增：单图推理页（+ imgtest.js）
+web/
+  imgtest.html / imgtest.js                单图推理页（运行时从 repo/ 检出，会被自动拷进端口目录）
 tools/
   odlss.py                                 safetensors 读取 + fragment 打包原语
   inspect_open_dlss5.py                    结构/哈希检查
