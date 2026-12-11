@@ -50,7 +50,6 @@ models/open-dlss5-nr/dlss5nr.safetensors   源权重（仅权重，无运行时�
 models/nr-hf/                              转换后的模型目录（manifest.json + model/stages/*，140.8 MiB）
 repo/                                      bruno-OpenDLSS5 检出（含本机 macOS 适配）
   ports/browser-webgpu/                    WebGPU 后端：跑模型的运行时
-  ports/browser-webgpu/web/imgtest.html    本仓库新增：单图推理页（+ imgtest.js）
 web/
   imgtest.html / imgtest.js                单图推理页（运行时从 repo/ 检出，会被自动拷进端口目录）
 tools/
